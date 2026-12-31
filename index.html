@@ -63,7 +63,7 @@
         <h1>Stop Doomscrolling.</h1>
         <p>How many minutes do you estimate you spend mindlessly scrolling through social media each day?</p>
         
-        <input type="number" id="minutesInput" placeholder="e.g. 90" min="1">
+        <input type="number" id="minutesInput" placeholder="e.g. 90" min="1" max="1440">
         <br>
         <button onclick="calculateTime()">Calculate My Wasted Time</button>
 
@@ -81,10 +81,11 @@
 
     <script>
         function calculateTime() {
-            const minutesPerDay = document.getElementById('minutesInput').value;
-            
-            if(!minutesPerDay || minutesPerDay <= 0) {
-                alert("Please enter a valid number of minutes.");
+            const minutesPerDay = Number(document.getElementById('minutesInput').value);
+
+            if (!Number.isFinite(minutesPerDay) || minutesPerDay < 1 || minutesPerDay > 1440) {
+                document.getElementById('results').style.display = 'none';
+                alert("Please enter between 1 and 1440 minutes per day.");
                 return;
             }
 
